@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="../assets/brand-mark.png?v=20261029-logo1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F6F2">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex,follow">
+  <meta name="description" content="A short guide to NFC: how a tap works, what NFC products can share, and how to use them with your phone.">
+  <title>NFC, explained simply — NFC Tbilisi</title>
+  <link rel="stylesheet" href="../assets/fonts/manrope.css">
+  <script>
+    (() => {
+      let language = 'ka';
+      const query = new URL(location.href).searchParams.get('lang');
+      try { const saved = localStorage.getItem('nfc-language-v2'); if (saved === 'en' || saved === 'ka') language = saved; } catch (_) {}
+      if (query === 'en' || query === 'ka') language = query;
+      document.documentElement.lang = language;
+    })();
+  </script>
+  <script src="../translations-ka.js?v=20261121-digital-menus-nfc" defer></script>
+  <script src="../language.js?v=8" defer></script>
+  <script src="../account-client.js?v=20261030-responsive-header1" defer></script>
+  <script>
+    (() => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.documentElement.classList.add('page-enter-pending');
+      setTimeout(() => document.documentElement.classList.remove('page-enter-pending'), 1800);
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css?v=20261026-audit-mobile1">
+  <link rel="stylesheet" href="../brand.css?v=20261026-audit-mobile1">
+  <link rel="stylesheet" href="../pages.css?v=20261026-orders1">
+  <script src="../page-motion.js?v=20261031-selection-revert1" defer></script>
+  <script src="../scroll-reveal.js?v=20261122-site-fade" defer></script>
+  <script src="../navigation.js?v=20261030-responsive-header1" defer></script>
+  <script src="../order-cart.js?v=20261025-cart4" defer></script>
+  <script src="../order-feedback.js?v=20261023-feedback6-v2" defer></script>
+  <link rel="stylesheet" href="../theme-v2.css?v=20261031-selection-revert1">
+  <link rel="stylesheet" href="../scroll-reveal.css?v=20261122-site-fade">
+  <link rel="stylesheet" href="../nfc-guide.css?v=2">
+  <link rel="stylesheet" href="../language.css?v=20261031-heading-revert1">
+  <link rel="stylesheet" href="../account.css?v=20261027-recovery1">
+  <link rel="stylesheet" href="../header.css?v=20261030-responsive-header1">
+</head>
+<body class="page-nfc-guide">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-signal" viewBox="0 0 24 24"><path d="M5 7a10 10 0 0 1 14 0M8 10a6 6 0 0 1 8 0m-5 3a2 2 0 0 1 2 0"/><circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7M4 12h12"/></symbol>
+    <symbol id="icon-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/><rect x="10" y="10" width="4" height="4" rx="1"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24"><path d="m10 13 4-4M8 16l-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0M16 8l1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0" transform="translate(1 0) scale(.92)"/></symbol>
+  </svg>
+  <div class="page-shell">
+    <header class="header">
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+      <a class="brand" href="../index.html" data-page-link aria-label="NFC Tbilisi home"><span class="brand-mark" aria-hidden="true"><img src="../assets/nfc-tbilisi-logo.png?v=forest1" alt="" width="1080" height="1080"></span><span class="brand-name">NFC Tbilisi</span></a>
+      <nav class="header-nav" id="main-navigation" aria-label="Main navigation">
+        <a href="../index.html" data-page-link data-home-top>The cards</a>
+        <a href="../digital-menus/index.html" data-page-link>Digital menus</a>
+        <a href="../index.html#about-us" data-page-link>About Us</a>
+        <a href="../index.html#pricing" data-page-link>Pricing</a>
+        <a href="../how-it-works/index.html" data-page-link>How it works</a>
+        <a href="../customize-your-nfc/index.html" data-page-link>Customize your NFC</a>
+        <a href="../contact/index.html" data-page-link>Contact</a>
+        <a class="order-link" href="../order/index.html" data-page-link>Order</a>
+      </nav>
+    </header>
+    <main class="nfc-guide" id="main-content">
+      <section class="page-intro" aria-labelledby="guide-title">
+        <a class="nfc-guide-back" href="../how-it-works/index.html" data-page-link><svg aria-hidden="true"><use href="#icon-arrow"/></svg>Back to how it works</a>
+        <p class="eyebrow"><span aria-hidden="true"></span>NFC essentials</p>
+        <h1 id="guide-title">NFC, <em>explained simply.</em></h1>
+        <p class="intro-copy">A little technology behind an everyday tap. Here is what it does, how it works, and what to expect on your phone.</p>
+      </section>
+
+      <ol class="nfc-flow" aria-label="How an NFC link is opened">
+        <li><svg aria-hidden="true"><use href="#icon-chip"/></svg><strong>An NFC product</strong><span>Holds a small chip and antenna.</span></li>
+        <li><svg aria-hidden="true"><use href="#icon-phone"/></svg><strong>Your phone</strong><span>Reads the saved information up close.</span></li>
+        <li><svg aria-hidden="true"><use href="#icon-link"/></svg><strong>A connection</strong><span>You open the link and explore.</span></li>
+      </ol>
+
+      <div class="nfc-guide-grid">
+        <article aria-labelledby="nfc-meaning">
+          <span class="nfc-guide-number" aria-hidden="true">01</span>
+          <h2 id="nfc-meaning">What is NFC?</h2>
+          <p>NFC stands for Near Field Communication. It lets compatible devices exchange information when they are very close together.</p>
+          <p>It is also used in contactless payments, travel tickets, and access systems. Our products use it to share a link with a tap.</p>
+        </article>
+        <article aria-labelledby="nfc-inside">
+          <span class="nfc-guide-number" aria-hidden="true">02</span>
+          <h2 id="nfc-inside">What is inside a card?</h2>
+          <p>A tiny chip stores a small amount of information, such as a web address. An antenna allows your phone to read it.</p>
+          <p>Passive NFC cards draw power from the phone during a tap, so they need no battery or charging.</p>
+        </article>
+        <article aria-labelledby="nfc-possibilities">
+          <span class="nfc-guide-number" aria-hidden="true">03</span>
+          <h2 id="nfc-possibilities">What can a tap open?</h2>
+          <p>A digital menu, review page, social profile, contact page, or product information. The card holds the link; the website holds the content.</p>
+          <p>The same simple gesture can lead to many different destinations.</p>
+        </article>
+        <article aria-labelledby="nfc-phones">
+          <span class="nfc-guide-number" aria-hidden="true">04</span>
+          <h2 id="nfc-phones">Does it need an app?</h2>
+          <p>For supported phones, an ordinary website link can open without a separate NFC app.</p>
+          <p>iPhone XS and later support background tag reading. On Android, check that your phone supports NFC and that NFC is switched on. The notification and tap point can vary by model.</p>
+        </article>
+        <article aria-labelledby="nfc-internet">
+          <span class="nfc-guide-number" aria-hidden="true">05</span>
+          <h2 id="nfc-internet">Does it need internet?</h2>
+          <p>Reading the tag itself does not need Wi-Fi or mobile data. Opening an online menu or another website does.</p>
+          <p>If the link opens but the page does not load, check your internet connection.</p>
+        </article>
+        <article aria-labelledby="nfc-help">
+          <span class="nfc-guide-number" aria-hidden="true">06</span>
+          <h2 id="nfc-help">What if nothing happens?</h2>
+          <ul>
+            <li>Unlock your phone and hold it still near the card. Try a different position to find its NFC antenna.</li>
+            <li>On Android, check the NFC setting. On iPhone, close Camera or Wallet and try again.</li>
+            <li>A metal or magnetic case can interfere. Remove it and retry.</li>
+          </ul>
+        </article>
+      </div>
+
+      <aside class="nfc-guide-sources" aria-label="Further reading from official sources">
+        <span>Further reading:</span>
+        <a href="https://nfc-forum.org/learn/nfc-technology/" target="_blank" rel="noopener noreferrer">NFC Forum</a>
+        <a href="https://developer.apple.com/documentation/corenfc/adding-support-for-background-tag-reading" target="_blank" rel="noopener noreferrer">Apple</a>
+        <a href="https://developer.android.com/develop/connectivity/nfc/nfc" target="_blank" rel="noopener noreferrer">Android</a>
+        <a href="https://www.samsung.com/ie/support/mobile-devices/nfc-not-working-samsung-galaxy-device/" target="_blank" rel="noopener noreferrer">Samsung</a>
+      </aside>
+      <div class="nfc-guide-next">
+        <a class="primary-link" href="../how-it-works/index.html" data-page-link>Back to how it works<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+        <a href="../index.html" data-page-link data-home-top>Browse the cards</a>
+      </div>
+    </main>
+    <footer class="footer"><span><img class="footer-logo" src="../assets/nfc-tbilisi-footer.svg?v=1" alt="" width="24" height="24">Your world, one tap away.</span></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="../assets/brand-mark.png?v=20261029-logo1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F6F2">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Choose your NFC cards and prepare an order request for the NFC Tbilisi team.">
+  <title>Order — NFC Tbilisi</title>
+  <link rel="stylesheet" href="../assets/fonts/manrope.css">
+  <script>
+    (() => {
+      let language = 'ka';
+      const query = new URL(location.href).searchParams.get('lang');
+      try { const saved = localStorage.getItem('nfc-language-v2'); if (saved === 'en' || saved === 'ka') language = saved; } catch (_) {}
+      if (query === 'en' || query === 'ka') language = query;
+      document.documentElement.lang = language;
+    })();
+  </script>
+  <script src="../translations-ka.js?v=20261125-menu-request2" defer></script>
+  <script src="menu-plans-ka.js?v=20261128-subscription-129" defer></script>
+  <script src="../language.js?v=8" defer></script>
+  <script src="../account-client.js?v=20261030-responsive-header1" defer></script>
+  <script>
+    (() => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.documentElement.classList.add('page-enter-pending');
+      setTimeout(() => document.documentElement.classList.remove('page-enter-pending'), 1800);
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css?v=20261026-audit-mobile1">
+  <link rel="stylesheet" href="../brand.css?v=20261026-audit-mobile1">
+  <link rel="stylesheet" href="../pages.css?v=20261026-orders1">
+  <script src="../page-motion.js?v=20261031-selection-revert1" defer></script>
+  <script src="../scroll-reveal.js?v=20261122-site-fade" defer></script>
+  <script src="../navigation.js?v=20261030-responsive-header1" defer></script>
+  <script src="../order-cart.js?v=20261025-cart4" defer></script>
+  <script src="../order-feedback.js?v=20261023-feedback6-v2" defer></script>
+  <script src="../reference-file.js?v=20261125-reference-file" defer></script>
+  <script src="../order.js?v=20261125-order-menu-details" defer></script>
+  <link rel="stylesheet" href="../theme-v2.css?v=20261031-selection-revert1">
+  <link rel="stylesheet" href="../scroll-reveal.css?v=20261122-site-fade">
+  <link rel="stylesheet" href="../language.css?v=20261031-heading-revert1">
+  <link rel="stylesheet" href="../account.css?v=20261125-fixed-account-values">
+  <link rel="stylesheet" href="../header.css?v=20261030-responsive-header1">
+  <style>
+    .order-form:not(.order-details-confirmed) .order-columns input[readonly] { background-color: #fff; }
+    .order-menu-add-on > .order-field { margin-inline: 16px; }
+    .order-menu-add-on > .order-field:last-child { margin-bottom: 16px; }
+    .order-extra-details { padding-top: 14px; border-top: 1px solid var(--v2-border); }
+    .order-reference input[type="file"] { padding: 6px 8px; }
+    .order-reference input::file-selector-button { margin-inline-end: 10px; padding: 7px 11px; border: 1px solid var(--v2-border); border-radius: 7px; background: var(--v2-raised); color: var(--brand-forest); font: inherit; font-weight: 750; cursor: pointer; }
+    #order-reference-status { overflow-wrap: anywhere; }
+    #order-reference-status:empty { margin: 0; }
+    .order-menu-add-on { margin-top: 18px; border: 1px solid var(--v2-border); border-radius: 16px; background: var(--v2-panel); }
+    .order-menu-add-on:has(.order-menu-option input:checked) { border-color: #9db6a7; background: var(--v2-raised); }
+    .order-menu-option { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px; padding: 14px 16px; color: var(--v2-ink); cursor: pointer; }
+    .order-menu-option input, .order-menu-plan input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--brand-forest); }
+    .order-menu-option strong { font-size: 14px; font-weight: 750; }
+    .order-menu-option .order-help { display: block; margin: 3px 0 0; }
+    .order-menu-plans { margin-inline: 16px; padding: 12px 0 14px; border-top: 1px solid var(--v2-border); }
+    .order-menu-plan-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 9px; }
+    .order-menu-plan-heading p { margin: 0; font-size: 13px; font-weight: 800; }
+    .order-menu-plan-heading small { color: var(--v2-muted); font-size: 12px; }
+    .order-menu-plan-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.25rem), 1fr)); gap: 8px; }
+    .order-menu-plan { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 9px; padding: 11px; border: 1px solid var(--v2-border); border-radius: 11px; background: var(--v2-panel); cursor: pointer; }
+    .order-menu-plan:hover { border-color: #9db6a7; }
+    .order-menu-plan:has(input:checked) { border-color: var(--brand-forest); background: #e5eee6; }
+    .order-menu-plan:has(input:focus-visible) { outline: 2px solid var(--brand-forest); outline-offset: 2px; }
+    .order-menu-plan-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; color: var(--v2-ink); font-size: 13px; font-weight: 750; line-height: 1.4; }
+    .order-menu-plan-copy strong { margin-top: auto; color: var(--brand-forest); font-size: 1.12rem; white-space: nowrap; }
+  </style>
+  <link rel="stylesheet" href="checkout.css?v=20261125-forest-gallery">
+</head>
+<body class="page-order">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-signal" viewBox="0 0 24 24"><path d="M5 7a10 10 0 0 1 14 0M8 10a6 6 0 0 1 8 0m-5 3a2 2 0 0 1 2 0"/><circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7M4 12h12"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a16 16 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+  </svg>
+  <div class="page-shell">
+    <header class="header">
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+      <a class="brand" href="../index.html" data-page-link aria-label="NFC Tbilisi home"><span class="brand-mark" aria-hidden="true"><img src="../assets/nfc-tbilisi-logo.png?v=forest1" alt="" width="1080" height="1080"></span><span class="brand-name">NFC Tbilisi</span></a>
+      <nav class="header-nav" id="main-navigation" aria-label="Main navigation">
+        <a href="../index.html" data-page-link data-home-top>The cards</a>
+        <a href="../digital-menus/index.html" data-page-link>Digital menus</a>
+        <a href="../index.html#about-us" data-page-link>About Us</a>
+        <a href="../index.html#pricing" data-page-link>Pricing</a>
+        <a href="../how-it-works/index.html" data-page-link>How it works</a>
+        <a href="../customize-your-nfc/index.html" data-page-link>Customize your NFC</a>
+        <a href="../contact/index.html" data-page-link>Contact</a>
+        <a class="order-link" href="../order/index.html" data-page-link aria-current="page">Order</a>
+      </nav>
+    </header>
+    <main id="main-content">
+      <section class="order-intro page-intro" aria-labelledby="page-title">
+        <h1 id="page-title">Take your business<br><span>one tap forward.</span></h1>
+        <p class="intro-copy">Choose your cards and tell us what you have in mind. Send a request, and we'll confirm the details with you.</p>
+      </section>
+      <div class="order-workspace">
+        <section class="order-account-gate" id="order-account-gate" aria-labelledby="order-gate-title">
+          <p class="section-kicker">Your account</p>
+          <h2 id="order-gate-title">Sign in to place your order.</h2>
+          <p class="order-help" id="order-gate-status" role="status">Checking your account…</p>
+          <div class="order-menu-add-on">
+            <label class="order-menu-option">
+              <input id="order-menu-draft" type="checkbox" autocomplete="off" aria-labelledby="order-menu-draft-label" aria-describedby="order-menu-draft-help" aria-controls="order-menu-draft-plans">
+              <span>
+                <strong id="order-menu-draft-label">Add a digital menu</strong>
+                <small class="order-help" id="order-menu-draft-help">We will contact you about the digital menu.</small>
+              </span>
+            </label>
+            <div class="order-menu-plans" id="order-menu-draft-plans" data-order-menu-plans role="radiogroup" aria-labelledby="order-menu-draft-plan-title" aria-describedby="order-menu-draft-plan-fees" hidden>
+              <div class="order-menu-plan-heading">
+                <p id="order-menu-draft-plan-title">Choose a digital menu plan</p>
+                <small>One-time setup</small>
+              </div>
+              <div class="order-menu-plan-options">
+                <label class="order-menu-plan">
+                  <input type="radio" name="order-menu-draft-plan" value="image" autocomplete="off">
+                  <span class="order-menu-plan-copy"><span>Single image menu</span><strong>299&nbsp;₾</strong></span>
+                </label>
+                <label class="order-menu-plan">
+                  <input type="radio" name="order-menu-draft-plan" value="classic" autocomplete="off">
+                  <span class="order-menu-plan-copy"><span>Classic Multilingual Menu</span><strong>399&nbsp;₾</strong></span>
+                </label>
+                <label class="order-menu-plan">
+                  <input type="radio" name="order-menu-draft-plan" value="website" autocomplete="off">
+                  <span class="order-menu-plan-copy"><span>Website + Multilingual Menu</span><strong>499&nbsp;₾</strong></span>
+                </label>
+              </div>
+              <p class="order-help" id="order-menu-draft-plan-fees"><span>Every plan requires 129 ₾ per month for .ge hosting and updates.</span> <span>Menu fees are separate from your card total.</span></p>
+            </div>
+          </div>
+          <div class="order-gate-actions">
+            <a class="primary-link" href="../account/index.html?mode=register&amp;returnTo=order" data-page-link>Create account</a>
+            <a href="../account/index.html?mode=signin&amp;returnTo=order" data-page-link>Sign in</a>
+            <button type="button" id="order-account-retry" class="order-item-download" hidden>Try again</button>
+          </div>
+          <p class="order-help">Your selected cards stay saved while you sign in or register.</p>
+        </section>
+        <form class="order-form" id="order-form" aria-label="Send an NFC card order request" hidden>
+          <fieldset>
+            <legend>Your cards</legend>
+            <div class="order-browse-links"><a href="../index.html" data-page-link data-home-top>Browse the cards<svg><use href="#icon-arrow"/></svg></a><a href="../customize-your-nfc/index.html" data-page-link>Create your own<svg><use href="#icon-arrow"/></svg></a></div>
+            <p class="order-help" id="custom-design-note" hidden>Your custom designs are saved as you added them and will be attached automatically to your request.</p>
+            <div class="order-field">
+              <label for="order-url">Where should the tap lead? <span id="order-url-required">Required</span></label>
+              <input id="order-url" type="text" inputmode="url" autocomplete="url" placeholder="https://" maxlength="2048" required aria-describedby="order-url-help">
+              <p class="order-help" id="order-url-help">Your Google review page, Instagram profile, or digital menu.</p>
+              <p class="order-help" id="order-url-menu-help" hidden>Leave this blank if we’re creating your menu.</p>
+            </div>
+            <div class="order-menu-add-on" role="group" aria-labelledby="order-digital-menu-label">
+              <label class="order-menu-option">
+                <input id="order-digital-menu" type="checkbox" autocomplete="off" aria-labelledby="order-digital-menu-label" aria-describedby="order-digital-menu-help" aria-controls="order-digital-menu-plans order-menu-details order-menu-reference">
+                <span>
+                  <strong id="order-digital-menu-label">Add a digital menu</strong>
+                  <small class="order-help" id="order-digital-menu-help">We will contact you about the digital menu.</small>
+                </span>
+              </label>
+              <div class="order-menu-plans" id="order-digital-menu-plans" data-order-menu-plans role="radiogroup" aria-labelledby="order-digital-menu-plan-title" aria-describedby="order-digital-menu-plan-fees" hidden>
+                <div class="order-menu-plan-heading">
+                  <p id="order-digital-menu-plan-title">Choose a digital menu plan</p>
+                  <small>One-time setup</small>
+                </div>
+                <div class="order-menu-plan-options">
+                  <label class="order-menu-plan">
+                    <input type="radio" name="order-digital-menu-plan" value="image" autocomplete="off">
+                    <span class="order-menu-plan-copy"><span>Single image menu</span><strong>299&nbsp;₾</strong></span>
+                  </label>
+                  <label class="order-menu-plan">
+                    <input type="radio" name="order-digital-menu-plan" value="classic" autocomplete="off">
+                    <span class="order-menu-plan-copy"><span>Classic Multilingual Menu</span><strong>399&nbsp;₾</strong></span>
+                  </label>
+                  <label class="order-menu-plan">
+                    <input type="radio" name="order-digital-menu-plan" value="website" autocomplete="off">
+                    <span class="order-menu-plan-copy"><span>Website + Multilingual Menu</span><strong>499&nbsp;₾</strong></span>
+                  </label>
+                </div>
+                <p class="order-help" id="order-digital-menu-plan-fees"><span>Every plan requires 129 ₾ per month for .ge hosting and updates.</span> <span>Menu fees are separate from your card total.</span></p>
+              </div>
+              <div class="order-field order-extra-details" id="order-menu-details" hidden>
+                <label for="order-details">Digital menu details <span>Optional</span></label>
+                <textarea id="order-details" rows="3" maxlength="2000" placeholder="Tell us what you’d like included in your digital menu." disabled></textarea>
+              </div>
+              <div class="order-field order-reference" id="order-menu-reference" hidden>
+                <label for="order-reference-file">Attach a file <span>Optional</span></label>
+                <input id="order-reference-file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,.pdf,.jpg,.jpeg,.png,.webp" aria-describedby="order-reference-status" disabled>
+                <p class="order-help" id="order-reference-status" role="status" aria-live="polite"></p>
+                <button class="order-item-download" id="order-reference-clear" type="button" hidden disabled>Remove file</button>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>A little about you</legend>
+            <div class="order-columns">
+              <div class="order-field"><label for="order-name">Your name</label><input id="order-name" type="text" autocomplete="name" maxlength="161" readonly required translate="no" tabindex="-1" data-fixed-account-value></div>
+              <div class="order-field"><label for="order-email">Email</label><input id="order-email" type="email" autocomplete="email" maxlength="254" readonly required translate="no" tabindex="-1" data-fixed-account-value></div>
+              <div class="order-field"><label for="order-city">City</label><input id="order-city" type="text" readonly required translate="no" tabindex="-1" data-fixed-account-value></div>
+              <div class="order-field"><label for="order-address">Address</label><input id="order-address" type="text" readonly required translate="no" tabindex="-1" data-fixed-account-value></div>
+            </div>
+            <button class="primary-link" type="button" id="order-confirm">Confirm details</button>
+            <p class="order-help" id="order-confirm-status" role="status" aria-live="polite">Confirm your details before sending your order.</p>
+          </fieldset>
+          <button class="primary-link" id="order-send" type="submit" disabled><span id="order-send-label">Send request</span><svg><use href="#icon-arrow"/></svg></button>
+          <p class="setup-status" id="order-status" role="status" aria-live="polite"></p>
+        </form>
+        <aside class="order-summary" aria-labelledby="summary-title">
+          <p class="section-kicker">Your next tap</p>
+          <h2 id="summary-title">Your selected cards</h2>
+          <div class="order-items" id="order-items" aria-label="Selected cards and quantities"></div>
+          <div class="order-empty" id="order-empty"><svg><use href="#icon-signal"/></svg><h3>Your order starts with a card.</h3><p>Choose a design and click Add to Order. Your cards will appear here.</p><a href="../index.html" data-page-link data-home-top>Find your card<svg><use href="#icon-arrow"/></svg></a></div>
+          <dl class="order-facts"><div><dt>Total quantity</dt><dd id="summary-quantity">0 cards</dd></div><div><dt>Backing</dt><dd id="summary-backing">—</dd></div><div class="order-total"><dt>Total price</dt><dd id="summary-price">0 ₾</dd></div></dl>
+          <a class="order-contact-link" href="../contact/index.html?topic=orders" data-page-link>Prefer to talk? Contact us<svg><use href="#icon-arrow"/></svg></a>
+        </aside>
+      </div>
+      <dialog class="order-success-dialog" id="order-success-dialog" aria-labelledby="order-success-title" aria-describedby="order-success-reference">
+        <button class="order-success-close" id="order-success-close" type="button" aria-label="Close confirmation" autofocus><span aria-hidden="true">×</span></button>
+        <span class="order-success-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="m8 16 5 5L24 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h2 id="order-success-title">Your order has been submitted</h2>
+        <p id="order-success-reference" hidden><span>Order ID:</span> <strong id="order-success-id" translate="no"></strong></p>
+        <a class="primary-link" href="../profile/index.html" data-page-link>View your orders<svg><use href="#icon-arrow"/></svg></a>
+      </dialog>
+      <dialog class="order-empty-dialog" id="order-empty-dialog" aria-labelledby="empty-dialog-title" aria-describedby="empty-dialog-copy">
+        <span class="order-dialog-icon" aria-hidden="true"><svg><use href="#icon-signal"/></svg></span>
+        <h2 id="empty-dialog-title">Choose a card first.</h2>
+        <p id="empty-dialog-copy">Add at least one card before sending your request.</p>
+        <a class="primary-link" href="../index.html" data-page-link data-home-top>Browse the cards<svg><use href="#icon-arrow"/></svg></a>
+        <button class="order-dialog-close" type="button" id="order-empty-close">Keep editing</button>
+      </dialog>
+      <noscript><p class="noscript">Enable JavaScript to send your order request, or <a href="../contact/index.html?topic=orders">contact our team directly</a>.</p></noscript>
+    </main>
+    <footer class="footer"><span><img class="footer-logo" src="../assets/nfc-tbilisi-footer.svg?v=1" alt="" width="24" height="24">Your world, one tap away.</span></footer>
+  </div>
+</body>
+</html>

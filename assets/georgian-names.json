@@ -1,0 +1,25 @@
+{
+  "words": {
+    "abashidze": "აბაშიძე", "kajaia": "ქაჯაია", "qajaia": "ქაჯაია", "managadze": "მანაგაძე",
+    "kakabadze": "კაკაბაძე", "kapanadze": "კაპანაძე", "kobakhidze": "კობახიძე", "kvaratskhelia": "კვარაცხელია",
+    "kvirikashvili": "კვირიკაშვილი", "tsereteli": "წერეთელი", "tsiklauri": "წიკლაური", "tsintsadze": "ცინცაძე",
+    "tsulukidze": "წულუკიძე", "tsuladze": "წულაძე", "kutsia": "ქუცია", "chavchavadze": "ჭავჭავაძე",
+    "chichinadze": "ჭიჭინაძე", "chikovani": "ჩიქოვანი", "chikviladze": "ჩიქვილაძე", "tchavtchavadze": "ჭავჭავაძე",
+    "nikoloz": "ნიკოლოზ", "nika": "ნიკა", "andria": "ანდრია", "giorgi": "გიორგი", "maka": "მაკა",
+    "tamar": "თამარ", "tamari": "თამარი", "tako": "თაკო", "tamuna": "თამუნა", "tornike": "თორნიკე",
+    "tekla": "თეკლა", "tina": "თინა", "tinatin": "თინათინ", "teimuraz": "თეიმურაზ", "temur": "თემურ",
+    "davit": "დავით", "david": "დავით", "dachi": "დაჩი", "luka": "ლუკა", "lasha": "ლაშა", "irakli": "ირაკლი",
+    "ekaterine": "ეკატერინე", "eka": "ეკა", "keti": "ქეთი", "ketevan": "ქეთევან", "nino": "ნინო",
+    "ana": "ანა", "anna": "ანა", "mariam": "მარიამ", "salome": "სალომე", "sopo": "სოფო", "sopho": "სოფო",
+    "sophia": "სოფია", "saba": "საბა", "sandro": "სანდრო", "aleksandre": "ალექსანდრე", "alexandre": "ალექსანდრე",
+    "vakhtang": "ვახტანგ", "vachtang": "ვახტანგ", "vato": "ვატო", "dato": "დათო", "kakhaber": "კახაბერ",
+    "kakha": "კახა", "kote": "კოტე", "konstantine": "კონსტანტინე", "zura": "ზურა", "zurab": "ზურაბ"
+  },
+  "letters": {
+    "ch'": "ჭ", "ts'": "წ", "k'": "კ", "p'": "პ", "t'": "ტ", "q'": "ყ",
+    "zh": "ჟ", "gh": "ღ", "kh": "ხ", "sh": "შ", "ch": "ჩ", "ts": "ც", "dz": "ძ",
+    "a": "ა", "b": "ბ", "g": "გ", "d": "დ", "e": "ე", "v": "ვ", "z": "ზ", "t": "თ",
+    "i": "ი", "k": "ქ", "l": "ლ", "m": "მ", "n": "ნ", "o": "ო", "p": "ფ", "r": "რ",
+    "s": "ს", "u": "უ", "f": "ფ", "q": "ყ", "j": "ჯ", "h": "ჰ", "c": "ც", "w": "ვ", "y": "ი", "x": "ხ"
+  }
+}

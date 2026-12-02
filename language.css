@@ -1,0 +1,96 @@
+@font-face {
+  font-family: "Noto Sans Georgian";
+  src: url("assets/fonts/noto-sans-georgian-variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+10A0-10FF, U+1C90-1CBF, U+2D00-2D2F;
+}
+.language-switcher {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  padding: 3px;
+  border: 1px solid var(--v2-border, #0f3d2e2e);
+  border-radius: 10px;
+  background: #fffefd;
+}
+.language-switcher button {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  min-height: 30px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #0f3d2e;
+  font: 700 11px/1.3 "Noto Sans Georgian", "Manrope", sans-serif;
+  cursor: pointer;
+}
+.language-switcher button:hover { background: #edf1eb; }
+.language-switcher button[aria-pressed="true"] { color: #fffefd; background: #0f3d2e; }
+.language-switcher button:focus-visible { outline: 2px solid #469671; outline-offset: 3px; }
+html[lang="ka"] { font-family: "Noto Sans Georgian", "Manrope", "Segoe UI", sans-serif; }
+html[lang="ka"] body { font-family: inherit; }
+html[lang="ka"] :is(h1, h2, h3, .control-label, .tool-label, legend) { letter-spacing: -.02em; }
+html[lang="ka"] .header-nav { font-size: 12px; gap: clamp(10px, 1vw, 18px); }
+html[lang="ka"] .page-home .showcase h1 { font-size: clamp(28px, 3.5vw, 54px); line-height: 1.22; }
+html[lang="ka"] .page-intro h1 { font-size: clamp(35px, 4.4vw, 64px); line-height: 1.25; }
+html[lang="ka"] .how-copy h1 { font-size: clamp(35px, 4.2vw, 58px); line-height: 1.25; }
+html[lang="ka"] :is(.primary-link, .download-design, .view-control, .preview-card) { white-space: normal; line-height: 1.5; text-align: center; }
+html[lang="ka"] .shape-add { min-width: 0; }
+html[lang="ka"] .shape-add span { font-size: 10px; line-height: 1.45; overflow-wrap: anywhere; }
+html[lang="ka"] .color-trigger-icon { font-size: 10px; }
+html[lang="ka"] .order-field label > span { display: inline-block; }
+/* The backing label stays readable inside even the smallest card preview. */
+html[lang="ka"] .peel-message { left: 50%; width: 42%; }
+html[lang="ka"] .peel-message-title { font-size: clamp(10px, 3.9cqi, 15px); line-height: 1.3; letter-spacing: -.02em; }
+html[lang="ka"] .peel-message-copy { font-size: clamp(8px, 2.4cqi, 10px); line-height: 1.5; letter-spacing: -.02em; }
+/* The translated backing action needs more room than the two arrow buttons. */
+html[lang="ka"] .product-controls .backing-action {
+  justify-self: center;
+  width: max-content;
+  min-width: 100%;
+  max-width: 210px;
+  padding: 8px 12px;
+  white-space: normal;
+  text-align: center;
+}
+html[lang="ka"] .nfc-demo-art[data-localize] { font-family: "Noto Sans Georgian", "Manrope", "Segoe UI", sans-serif; }
+html[lang="ka"] .nfc-demo-welcome-line { font-size: 24px; letter-spacing: -.5px; }
+html[lang="ka"] .nfc-demo-welcome-hint { font-size: 12px; }
+html[lang="ka"] .nfc-demo-item-name { font-size: 16px; }
+html[lang="ka"] .nfc-demo-item-detail { font-size: 10px; }
+html[lang="ka"] .nfc-demo-notice-copy { font-size: 12px; }
+@media (min-width: 1201px) and (max-width: 1400px) {
+  .header { height: auto; min-height: 120px; flex-wrap: wrap; gap: 8px 18px; padding-block: 16px 12px; }
+  .header-nav { order: 3; width: 100%; justify-content: space-between; margin-left: 0; }
+  html { scroll-padding-top: 160px; }
+  .order-summary { top: 160px; }
+}
+@media (min-width: 801px) {
+  html[lang="ka"] .header { height: auto; min-height: 120px; flex-wrap: wrap; gap: 8px 18px; padding-block: 16px 12px; }
+  html[lang="ka"] .header-nav { order: 3; width: 100%; justify-content: space-between; margin-left: 0; }
+  html[lang="ka"] { scroll-padding-top: 160px; }
+  html[lang="ka"] .order-summary { top: 160px; }
+}
+@media (min-width: 801px) and (max-width: 1050px) {
+  html[lang="ka"] .header-nav { flex-wrap: wrap; justify-content: center; gap: 4px 20px; }
+  html[lang="ka"] { scroll-padding-top: 205px; }
+  html[lang="ka"] .order-summary { top: 205px; }
+}
+@media (max-width: 800px) {
+  .language-switcher { margin-left: auto; }
+  html[lang="ka"] .has-mobile-nav .header-nav { font-size: 14px; gap: 3px; }
+  html[lang="ka"] .page-home .showcase h1 { font-size: clamp(26px, 6.4vw, 49px); }
+}
+@media (max-width: 400px) {
+  .header.has-mobile-nav { gap: 5px; }
+  .header.has-mobile-nav .brand { font-size: 17px; }
+  .header.has-mobile-nav .brand-mark { width: 30px; height: 34px; flex-basis: 30px; margin-right: 5px; }
+  .language-switcher { padding: 2px; }
+  .language-switcher button { min-width: 29px; min-height: 32px; padding-inline: 4px; font-size: 10px; }
+}

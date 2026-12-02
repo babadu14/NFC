@@ -1,0 +1,111 @@
+/* An open, full-width scene on the page's own background. */
+#what-it-does { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+#what-it-does .purpose-intro { max-width: none; }
+#what-it-does .purpose-intro h2 { max-width: 900px; font-size: clamp(34px, 4vw, 56px); }
+.nfc-demo { position: relative; width: 100%; margin: 0; min-width: 0; }
+.nfc-demo .nfc-demo-art { display: block; width: 100%; height: auto; max-height: 620px; fill: none; stroke: none; stroke-width: 0; overflow: hidden; }
+.nfc-demo.is-intro-pending .nfc-demo-phone-entrance { opacity: 0; transform: translateY(610px); }
+.nfc-demo-footer { max-width: 900px; margin: 22px auto 24px; }
+.nfc-demo-steps { --step-number-size: 44px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.nfc-demo-steps li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-inline: 12px; text-align: center; }
+.nfc-demo-steps li:not(:last-child)::before,
+.nfc-demo-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--step-number-size) / 2 - 1px);
+  inset-inline-start: 50%;
+  width: 100%;
+  height: 2px;
+}
+.nfc-demo-steps li:not(:last-child)::before { background: var(--line); }
+.nfc-demo-steps li:not(:last-child)::after {
+  background: var(--v2-deep-green);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 380ms cubic-bezier(.25, .7, .35, 1);
+}
+.nfc-demo-steps li.is-complete::after { transform: scale(1); }
+.nfc-demo-step-number {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--step-number-size);
+  height: var(--step-number-size);
+  border-radius: 50%;
+  background: #e7ebe5;
+  color: var(--v2-deep-green);
+  box-shadow: 0 0 0 0 transparent, 0 0 0 0 transparent;
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 240ms ease, color 240ms ease, box-shadow 260ms ease;
+}
+.nfc-demo-step-copy strong { display: block; color: var(--v2-ink); font-size: 15px; font-weight: 800; line-height: 1.4; transition: color 240ms ease; }
+.nfc-demo-step-copy p { max-width: 26ch; margin: 6px auto 0; color: var(--v2-muted); font-size: 13px; line-height: 1.55; }
+.nfc-demo-steps li:is(.is-complete, [aria-current="step"]) .nfc-demo-step-number { background: var(--v2-deep-green); color: #fffefd; }
+.nfc-demo-steps li[aria-current="step"] .nfc-demo-step-number {
+  box-shadow: 0 0 0 3px var(--v2-background), 0 0 0 4px var(--v2-deep-green);
+}
+.nfc-demo-steps li[aria-current="step"] strong { color: var(--v2-deep-green); }
+.nfc-demo-toggle {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  z-index: 2;
+  padding: 8px 13px;
+  min-height: 36px;
+  border: 1px solid var(--v2-deep-green);
+  border-radius: 6px;
+  background: var(--v2-deep-green);
+  color: #fffefd;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+.nfc-demo-toggle:hover { background: #0b3024; border-color: #0b3024; }
+#what-it-does .purposes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+#what-it-does .purpose { display: block; min-width: 0; margin: 0; padding: 26px 0 0; border: 0; border-top: 1px solid var(--line); }
+#what-it-does .purpose-icon { margin-bottom: 18px; }
+#what-it-does .purpose h3 { font-size: 19px; }
+#what-it-does .purpose p:not(.purpose-platform) { font-size: 14px; }
+.about-story .about-signoff { margin-top: 24px; color: var(--v2-accent-ink); font-weight: 800; }
+.home-about-us .about-story { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 4vw, 48px); align-items: stretch; margin-bottom: 44px; }
+.about-story-content { display: flex; flex-direction: column; min-width: 0; }
+.home-about-us .about-story-copy { display: flex; flex: 1; flex-direction: column; }
+.home-about-us .home-section-intro { margin-bottom: 18px; }
+.home-about-us .home-section-intro .intro-copy { margin: 20px 0 0; }
+.home-about-us .about-story-copy > p { max-width: none; margin: 0 0 16px; font-size: 16px; line-height: 1.75; }
+.home-about-us .about-story-copy > .about-signoff { margin: auto 0 0; padding-top: 18px; }
+.about-menu-link { color: var(--v2-deep-green); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.home-about-us .about-brand-card { width: 100%; max-width: 480px; justify-self: end; align-self: start; }
+@media (max-width: 800px) {
+  #what-it-does .purposes { grid-template-columns: 1fr; gap: 24px; }
+  #what-it-does .purpose { display: flex; gap: 18px; }
+  #what-it-does .purpose-icon { margin: 0; }
+  .home-about-us .about-story { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .home-about-us .about-brand-card { max-width: 380px; justify-self: center; }
+}
+@media (max-width: 550px) {
+  .nfc-demo { padding-block-start: 44px; }
+  .nfc-demo-footer { max-width: 320px; margin-block: 14px 20px; }
+  .nfc-demo-steps { --step-number-size: 36px; grid-template-columns: minmax(0, 1fr); }
+  .nfc-demo-steps li { flex-direction: row; align-items: flex-start; gap: 12px; min-height: var(--step-number-size); padding-inline: 0; text-align: start; }
+  .nfc-demo-steps li:not(:last-child) { padding-block-end: 16px; }
+  .nfc-demo-steps li:not(:last-child)::before,
+  .nfc-demo-steps li:not(:last-child)::after { inset-block-start: 0; inset-inline-start: calc(var(--step-number-size) / 2 - 1px); width: 2px; height: 100%; }
+  .nfc-demo-steps li:not(:last-child, .is-complete)::after { transform: scaleY(0); }
+  .nfc-demo-steps li:not(:last-child)::after { transform-origin: center top; }
+  .nfc-demo-step-copy { padding-block-start: 5px; }
+  .nfc-demo-step-copy p { max-width: none; margin-inline: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nfc-demo { padding-block-start: 0; }
+  .nfc-demo-toggle { display: none; }
+  .nfc-demo-steps li:not(:last-child)::after,
+  .nfc-demo-step-number,
+  .nfc-demo-step-copy strong { transition: none; }
+  .nfc-demo.is-intro-pending .nfc-demo-phone-entrance { opacity: 1; transform: none; }
+}

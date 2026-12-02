@@ -1,0 +1,32 @@
+/* Account design library shares the forest-green studio palette. */
+.saved-designs { margin: 32px 0 56px; padding: clamp(18px, 3vw, 30px); border: 1px solid #0f3d2e26; border-radius: 22px; background: #fffefd; min-width: 0; }
+.saved-designs [hidden] { display: none !important; }
+.saved-design-heading { display: flex; gap: 16px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.saved-design-heading h2 { margin: 0; color: #0f3d2e; font-size: clamp(23px, 3vw, 30px); line-height: 1.4; letter-spacing: -.035em; }
+.saved-designs p { color: #526056; font-size: 13px; line-height: 1.7; }
+.saved-designs a { color: #0f3d2e; }
+.saved-designs a.primary-link { color: #fffefd; }
+.saved-design-save { padding: 18px 0 22px; border-bottom: 1px solid #0f3d2e20; margin-bottom: 22px; }
+.saved-design-save label { display: block; color: #0f3d2e; font-size: 13px; font-weight: 750; margin-bottom: 8px; }
+.saved-design-save > div { display: flex; gap: 10px; }
+.saved-design-save input { width: 100%; min-width: 0; padding: 12px; font: inherit; font-size: 16px; border: 1px solid #0f3d2e40; border-radius: 10px; background: white; color: #141815; }
+.saved-design-save .primary-link { flex-shrink: 0; }
+.saved-design-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.saved-design-card { min-width: 0; padding: 14px; border: 1px solid #0f3d2e25; border-radius: 16px; background: #f5f6f2; }
+.saved-design-image { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 7.2%; background: transparent; }
+.saved-design-card h3 { font-size: 16px; line-height: 1.5; margin: 14px 0 4px; overflow-wrap: anywhere; color: #0f3d2e; }
+.saved-design-card .saved-design-date { margin: 0 0 12px; font-size: 11px; }
+.saved-design-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.saved-design-actions :is(a,button), .saved-design-refresh { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 12px; border: 1px solid #0f3d2e35; border-radius: 8px; background: white; color: #0f3d2e; font: inherit; font-size: 12px; font-weight: 700; text-decoration: none; line-height: 1.6; cursor: pointer; }
+.saved-design-actions .saved-design-order { background: #0f3d2e; color: #fffefd; }
+.saved-design-actions .saved-design-remove { color: #933c30; }
+.saved-design-actions :is(a,button):hover, .saved-design-refresh:hover { box-shadow: 0 0 0 1px #0f3d2e45; }
+.saved-designs :is(button,a,input):focus-visible { outline: 2px solid #469671; outline-offset: 3px; }
+.saved-designs button:disabled { opacity: .6; cursor: wait; }
+#saved-design-status { overflow-wrap: anywhere; }
+@media(max-width: 900px) { .saved-design-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width: 520px) { .saved-design-grid { grid-template-columns: 1fr; } .saved-design-save > div { flex-direction: column; } .saved-design-heading { align-items: flex-start; } .saved-design-refresh { padding: 8px; } }
+
+.saved-designs { scroll-margin-top: 110px; }
+.saved-design-actions { margin-top: 8px; }
+#saved-design-content > .primary-link { margin-bottom: 18px; }

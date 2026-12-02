@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="../assets/brand-mark.png?v=20261029-logo1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F6F2">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Create an NFC Tbilisi account or sign in with your email or Google account.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Password recovery — NFC Tbilisi</title>
+  <link rel="stylesheet" href="../assets/fonts/manrope.css">
+  <script>
+    (() => {
+      let language = 'ka';
+      const query = new URL(location.href).searchParams.get('lang');
+      try { const saved = localStorage.getItem('nfc-language-v2'); if (saved === 'en' || saved === 'ka') language = saved; } catch (_) {}
+      if (query === 'en' || query === 'ka') language = query;
+      document.documentElement.lang = language;
+    })();
+  </script>
+  <script src="../translations-ka.js?v=20261121-digital-menus-nfc" defer></script>
+  <script src="../language.js?v=8" defer></script>
+  <script src="../account-client.js?v=20261030-responsive-header1" defer></script>
+  <script src="../name-format.js?v=1" defer></script>
+  <script src="../navigation.js?v=20261030-responsive-header1" defer></script>
+  <script src="../order-cart.js?v=20261025-cart4" defer></script>
+  <script src="../order-feedback.js?v=20261023-feedback6-v2" defer></script>
+  <script src="../password-recovery.js?v=20261029-code1" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=20261026-audit-mobile1">
+  <link rel="stylesheet" href="../brand.css?v=20261026-audit-mobile1">
+  <link rel="stylesheet" href="../pages.css?v=20261026-orders1">
+  <link rel="stylesheet" href="../theme-v2.css?v=20261031-selection-revert1">
+  <link rel="stylesheet" href="../language.css?v=20261031-heading-revert1">
+  <link rel="stylesheet" href="../account.css?v=20261125-fixed-account-values">
+  <link rel="stylesheet" href="../header.css?v=20261030-responsive-header1">
+
+  <link rel="stylesheet" href="../scroll-reveal.css?v=20261122-site-fade">
+  <script src="../scroll-reveal.js?v=20261122-site-fade" defer></script>
+</head>
+<body class="page-account">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="page-shell">
+    <header class="header">
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+      <a class="brand" href="../index.html" data-page-link aria-label="NFC Tbilisi home"><span class="brand-mark" aria-hidden="true"><img src="../assets/nfc-tbilisi-logo.png?v=forest1" alt="" width="1080" height="1080"></span><span class="brand-name">NFC Tbilisi</span></a>
+      <nav class="header-nav" id="main-navigation" aria-label="Main navigation">
+        <a href="../index.html" data-page-link data-home-top>The cards</a>
+        <a href="../digital-menus/index.html" data-page-link>Digital menus</a>
+        <a href="../index.html#about-us" data-page-link>About Us</a>
+        <a href="../index.html#pricing" data-page-link>Pricing</a>
+        <a href="../how-it-works/index.html" data-page-link>How it works</a>
+        <a href="../customize-your-nfc/index.html" data-page-link>Customize your NFC</a>
+        <a href="../contact/index.html" data-page-link>Contact</a>
+        <a class="order-link" href="../order/index.html" data-page-link>Order</a>
+      </nav>
+    </header>
+    <main id="main-content" class="account-layout">
+      <section class="account-intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span aria-hidden="true"></span>Your NFC Tbilisi account</p>
+        <h1 id="page-title">Back to<span>your account.</span></h1>
+        <p class="intro-copy">Recover your password and get back to your orders.</p>
+      </section>
+      <section class="account-panel" aria-label="Password recovery">
+        <form class="account-form" id="recovery-request">
+          <h2>Forgot your password?</h2>
+          <p>Enter your account email. We will send you a six-digit password reset code.</p>
+          <div class="account-field"><label for="recovery-email">Email</label><input id="recovery-email" type="email" autocomplete="email" maxlength="254" required></div>
+          <button class="account-submit" type="submit">Send reset code</button>
+          <p class="account-help">Use Google to sign in? Choose Sign in with Google on the sign-in page.</p>
+        </form>
+        <form class="account-form" id="recovery-reset" hidden>
+          <h2>Choose a new password</h2>
+          <div id="recovery-code-fields">
+            <div class="account-field"><label for="recovery-reset-email">Email</label><input id="recovery-reset-email" type="email" readonly tabindex="-1" data-fixed-account-value></div>
+            <div class="account-field"><label for="recovery-code">Password reset code</label><input class="recovery-code-input" id="recovery-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required></div>
+            <p class="account-help">Enter the six-digit code from your email. It expires in 10 minutes.</p>
+          </div>
+          <p>Use 8 to 128 characters. After resetting, sign in with your new password.</p>
+          <div class="account-field"><label for="recovery-password">New password</label><input id="recovery-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></div>
+          <div class="account-field"><label for="recovery-repeat">Confirm new password</label><input id="recovery-repeat" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></div>
+          <label class="recovery-show"><input id="recovery-show" type="checkbox"> <span>Show password</span></label>
+          <button class="account-submit" type="submit">Reset password</button>
+          <p class="account-help">For your security, resetting your password signs out all previous sessions.</p>
+        </form>
+        <p id="recovery-status" class="account-status" role="status" aria-live="polite" tabindex="-1"></p>
+        <div class="account-switch"><button id="recovery-resend" class="quiet-button" type="button" hidden>Resend code</button></div>
+        <div class="account-switch"><a id="recovery-new-link" href="recovery.html" hidden>Request a new code</a></div>
+        <div class="account-switch"><a id="recovery-signin" href="index.html?mode=signin">Back to sign in</a></div>
+        <noscript><p class="account-status">Enable JavaScript to reset your password.</p></noscript>
+      </section>
+    </main>
+    <footer class="footer"><span><img class="footer-logo" src="../assets/nfc-tbilisi-footer.svg?v=1" alt="" width="24" height="24">Your world, one tap away.</span></footer>
+  </div>
+</body>
+</html>

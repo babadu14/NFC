@@ -1,0 +1,129 @@
+@font-face {
+  font-family: "Noto Serif Georgian";
+  src: url("assets/noto-serif-georgian-variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.custom-brand-name {
+  color: #fff9f3;
+  font: 700 clamp(1.5rem, 4vw, 2.75rem)/1.15 Balsamiq, Georgian, sans-serif;
+  overflow-wrap: anywhere;
+}
+.masthead .brand { min-width: 0; }
+.masthead.uploaded-logo .brand img { width: auto; max-width: min(58vw, 280px); max-height: 84px; object-fit: contain; }
+.custom-menu-intro { max-width: 62ch; margin: 0 0 25px; color: var(--ink); }
+.hide-footer-details > :is(.footer-tagline, div, .credit) { display: none; }
+.section-unlisted { opacity: .5; }
+.desserts.show-section-heading .section-heading { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+.hot-row .hot-details { min-height: 29px; margin: 0; padding: 2px 9px; font-size: .75rem; }
+.hot-row:has(.hot-details:not([hidden])) { grid-template-columns: auto 1fr auto auto; }
+.custom-menu-section .item.hot-row, .relocated-card.hot-row { grid-template-columns: minmax(0, 1fr) auto; }
+.custom-menu-section .item.hot-row:has(.hot-details:not([hidden])),
+.relocated-card.hot-row:has(.hot-details:not([hidden])) { grid-template-columns: minmax(0, 1fr) auto auto; }
+.custom-menu-section .hot-row .leader, .relocated-card .leader { display: none; }
+
+.brownie-ice-cream .treat-art { --tray-price-x: 87%; --tray-price-y: 70%; }
+.brownie .treat-art { --tray-price-x: 85%; --tray-price-y: 31%; }
+.price-tag :is(.price-amount, .price-currency, .updated-price) {
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: .89;
+}
+.price-tag strong { font-size: 1.07rem; }
+.price-tag small { font-size: .7rem; }
+.item:has(.photo) .custom-price { font-size: .9rem; }
+#item-dialog[data-item="brownie-ice-cream"]:not(.has-replacement-photo) .detail-photo { object-fit: contain; }
+#item-dialog[data-item="brownie-ice-cream"]:not(.has-replacement-photo) .detail-photo-wrap { background: #eaaa9a; }
+
+.custom-menu-section .custom-section-items,
+.menu-section[data-layout="cards"] > :is(.drink-grid, .hot-list, .treat-grid) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.menu-section[data-layout="list"] > :is(.drink-grid, .hot-list, .treat-grid, .custom-section-items) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.menu-section[data-layout="cards"] .item,
+.menu-section[data-layout="list"] .item,
+.custom-menu-section .item,
+.menu-section .relocated-card {
+  display: grid;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-height: 106px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.menu-section[data-layout] .item { min-width: 0; }
+.menu-section[data-layout="cards"] .item h3,
+.menu-section[data-layout="list"] .item h3,
+.custom-menu-section .item h3,
+.relocated-card h3 { margin: 0; overflow-wrap: anywhere; }
+.menu-section[data-layout="list"] .item:has(.treat-copy),
+.relocated-card:has(.treat-copy) { grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); align-items: center; }
+.menu-section[data-layout="list"] .drink-card:has(.drink-photo) {
+  grid-template-columns: clamp(80px, 16vw, 130px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 15px;
+  align-items: center;
+}
+.menu-section[data-layout="list"] .drink-card .drink-photo { grid-row: 1 / -1; }
+.menu-section[data-layout="list"] .drink-card > h3:last-child { grid-row: 1 / -1; }
+.custom-menu-section .drink-photo { aspect-ratio: 3 / 2; }
+.menu-editor .section-unlisted .section-heading { opacity: 1; }
+
+html[lang="ka"]:not([data-georgian-font="sans"]) :is(.section-heading h2, .menu-paper .item h3, .detail-heading h2, .custom-brand-name) {
+  font-family: "Noto Serif Georgian", Georgian, serif;
+  text-transform: none;
+  letter-spacing: normal;
+}
+html[lang="ka"][data-georgian-font="sans"] :is(.section-heading h2, .menu-paper .item h3, .detail-heading h2, .custom-brand-name) {
+  font-family: Georgian, sans-serif;
+  text-transform: none;
+  letter-spacing: normal;
+}
+html:not([lang="ka"])[data-menu-font="modern"] :is(.section-heading h2, .menu-paper .item h3, .detail-heading h2, .custom-brand-name) {
+  font-family: Manrope, sans-serif;
+}
+html:not([lang="ka"])[data-menu-font="serif"] :is(.section-heading h2, .menu-paper .item h3, .detail-heading h2, .custom-brand-name) {
+  font-family: Georgia, serif;
+}
+html[data-menu-density="compact"] .menu-section { margin-bottom: 18px; }
+html[data-menu-density="compact"] .section-heading { margin-bottom: 12px; }
+html[data-menu-density="compact"] .treat-card { min-height: 185px; padding-block: 5px; }
+html[data-menu-density="spacious"] .menu-section { margin-bottom: 52px; }
+html[data-menu-density="spacious"] .section-heading { margin-bottom: 28px; }
+
+html[data-menu-theme="custom"] {
+  --paper: var(--menu-paper);
+  --ink: var(--menu-ink);
+  --berry: var(--menu-accent);
+  --muted: var(--menu-ink);
+  --line: color-mix(in srgb, var(--menu-accent) 31%, var(--menu-paper));
+}
+html[data-menu-theme="custom"] body { background: var(--menu-page); }
+html[data-menu-theme="custom"] .menu-paper { border-color: var(--menu-paper); }
+html[data-menu-theme="custom"] .masthead { background: var(--menu-accent); }
+html[data-menu-theme="custom"] .menu-paper main :is(h2, h3, .eyebrow, .ingredients, .custom-price, .hot-price) { color: var(--menu-ink); }
+html[data-menu-theme="custom"] :is(.treat-card, .hot-drinks, .extras, .custom-drink:not(.has-photo), .extra-option) {
+  background: color-mix(in srgb, var(--menu-paper) 86%, var(--menu-accent));
+}
+html[data-menu-theme="custom"] :is(.dish-details, .languages button) { background: var(--menu-paper); color: var(--menu-ink); }
+html[data-menu-theme="custom"] .languages button[aria-pressed="true"] { outline: 2px solid currentColor; }
+html[data-menu-theme="custom"] :is(.custom-brand-name, .primary) {
+  color: #fff;
+  text-shadow: 0 1px 3px #0009;
+}
+html[data-menu-theme="custom"] .primary { background: var(--menu-accent); }
+
+@media (max-width: 540px) {
+  .custom-menu-section .custom-section-items,
+  .menu-section[data-layout="cards"] > :is(.drink-grid, .hot-list, .treat-grid) { gap: 7px; }
+}
